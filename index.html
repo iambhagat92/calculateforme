@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State-by-State Cost Calculators 2025 | CostCalcUSA</title>
+    <meta name="description" content="Free 2025 US cost calculators: Car Registration, LLC Formation, Divorce Fees, Property Tax, Electricity Rates, Moving Costs, and more. Breakdown by state.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "State-by-State Cost Calculators",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #e6f0fa;
+            --text: #333;
+            --bg: #fff;
+            --border: #ddd;
+            --radius: 8px;
+            --shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { color: var(--text); background: #f9f9f9; line-height: 1.6; }
+        a { color: var(--primary); text-decoration: none; }
+        header { background: var(--primary); color: white; padding: 2rem 1rem; text-align: center; }
+        header h1 { margin-bottom: 1rem; font-size: 2rem; }
+        .hero p { max-width: 600px; margin: 0 auto 1.5rem; opacity: 0.9; }
+        .search-box { max-width: 500px; margin: 0 auto; display: flex; gap: 0.5rem; }
+        .search-box input { flex: 1; padding: 0.8rem; border-radius: var(--radius); border: none; font-size: 1rem; }
+        
+        main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        
+        section { margin-bottom: 3rem; background: var(--bg); padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+        h2 { border-bottom: 2px solid var(--secondary); padding-bottom: 0.5rem; margin-bottom: 1.5rem; color: var(--primary); }
+        h3 { margin-bottom: 1rem; color: #444; }
+        
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        
+        /* Calculators */
+        .calculator-card { border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius); background: #fff; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-group select, .form-group input { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; }
+        .result-box { margin-top: 1rem; padding: 1rem; background: var(--secondary); border-radius: 4px; font-weight: bold; text-align: center; color: var(--primary); }
+        button.calc-btn { width: 100%; padding: 0.8rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; transition: opacity 0.2s; }
+        button.calc-btn:hover { opacity: 0.9; }
+
+        /* Accordion */
+        .accordion-item { border-bottom: 1px solid var(--border); }
+        .accordion-header { padding: 1rem; cursor: pointer; background: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: 500; }
+        .accordion-header:hover { background: var(--secondary); }
+        .accordion-content { display: none; padding: 1rem; background: #fafafa; border-top: 1px solid var(--secondary); }
+        .accordion-content.active { display: block; }
+        .state-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.9rem; }
+        
+        /* Blog */
+        .blog-post { margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
+        .blog-post:last-child { border-bottom: none; }
+        .blog-post h3 { color: var(--primary); }
+        
+        footer { background: #333; color: #fff; padding: 2rem 1rem; text-align: center; margin-top: 3rem; }
+        footer a { color: #ccc; }
+        footer p { margin-top: 1rem; font-size: 0.8rem; opacity: 0.7; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .state-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>State-by-State Cost Calculators (2025)</h1>
+    <p>Find out what things cost where you live. Simply select your state or use our free calculators below.</p>
+    <div class="search-box">
+        <input type="text" id="mainSearch" placeholder="Search calculators or states (e.g., Texas, Property Tax)..." onkeyup="filterContent()">
+    </div>
+</header>
+
+<main>
+
+    <!-- SECTION B: CALCULATORS -->
+    <section id="calculators">
+        <h2>Free Cost Calculators</h2>
+        <div class="grid" id="calcGrid">
+            
+            <!-- 1. Car Registration -->
+            <div class="calculator-card" data-keywords="car auto vehicle registration">
+                <h3>🚗 Car Registration Fee</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select"></select>
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Value ($)</label>
+                    <input type="number" id="carVal" placeholder="25000">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Weight (lbs)</label>
+                    <input type="number" id="carWeight" placeholder="3500">
+                </div>
+                <button class="calc-btn" onclick="calcCar()">Calculate Fee</button>
+                <div class="result-box" id="resCar">Result: $0.00</div>
+            </div>
+
+            <!-- 2. LLC Formation -->
+            <div class="calculator-card" data-keywords="llc business company formation">
+                <h3>💼 LLC Formation Cost</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select" id="llcState"></select>
+                </div>
+                <button class="calc-btn" onclick="calcLLC()">Get State Fee</button>
+                <div class="result-box" id="resLLC">Result: $0.00</div>
+            </div>
+
+            <!-- 3. Divorce Fee -->
+            <div class="calculator-card" data-keywords="divorce separation legal filing">
+                <h3>💔 Divorce Filing Fee</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select" id="divState"></select>
+                </div>
+                <button class="calc-btn" onclick="calcDivorce()">Get Filing Fee</button>
+                <div class="result-box" id="resDiv">Result: $0.00</div>
+            </div>
+
+            <!-- 4. Property Tax -->
+            <div class="calculator-card" data-keywords="property tax home house real estate">
+                <h3>🏠 Property Tax Estimator</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select" id="propState"></select>
+                </div>
+                <div class="form-group">
+                    <label>Assessed Home Value ($)</label>
+                    <input type="number" id="propVal" placeholder="300000">
+                </div>
+                <button class="calc-btn" onclick="calcProp()">Calculate Tax</button>
+                <div class="result-box" id="resProp">Result: $0.00</div>
+            </div>
+
+            <!-- 5. Home Insurance -->
+            <div class="calculator-card" data-keywords="insurance home house coverage">
+                <h3>🛡️ Home Insurance Estimate</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select" id="insState"></select>
+                </div>
+                <div class="form-group">
+                    <label>Home Value ($)</label>
+                    <input type="number" id="insVal" placeholder="300000">
+                </div>
+                <button class="calc-btn" onclick="calcIns()">Estimate Premium</button>
+                <div class="result-box" id="resIns">Result: $0.00</div>
+            </div>
+
+            <!-- 6. Rent Increase -->
+            <div class="calculator-card" data-keywords="rent tenant landlord apartment">
+                <h3>📈 Rent Increase Limit</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select" id="rentState"></select>
+                </div>
+                <div class="form-group">
+                    <label>Current Rent ($)</label>
+                    <input type="number" id="rentCur" placeholder="1500">
+                </div>
+                <button class="calc-btn" onclick="calcRent()">Check Limit</button>
+                <div class="result-box" id="resRent">Max increase varies by city</div>
+            </div>
+
+            <!-- 7. Child Support -->
+            <div class="calculator-card" data-keywords="child support family">
+                <h3>👶 Child Support Estimate</h3>
+                <div class="form-group">
+                    <label>Your State</label>
+                    <select class="state-select" id="childState"></select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Gross Income ($)</label>
+                    <input type="number" id="childInc" placeholder="4000">
+                </div>
+                <div class="form-group">
+                    <label>Number of Children</label>
+                    <select id="childNum">
+                        <option value="1">1 Child</option>
+                        <option value="2">2 Children</option>
+                        <option value="3">3+ Children</option>
+                    </select>
+                </div>
+                <button class="calc-btn" onclick="calcChild()">Estimate Support</button>
+                <div class="result-box" id="resChild">Result: $0.00</div>
+            </div>
+
+            <!-- 8. Truck IRP -->
+            <div class="calculator-card" data-keywords="truck irp registration transport">
+                <h3>🚛 Truck IRP Estimator</h3>
+                <div class="form-group">
+                    <label>Base State</label>
+                    <select class="state-select" id="truckState"></select>
+                </div>
+                <div class="form-group">
+                    <label>GVW (lbs)</label>
+                    <input type="number" id="truckW" placeholder="80000">
+                </div>
+                <button class="calc-btn" onclick="calcTruck()">Estimate Fee</button>
+                <div class="result-box" id="resTruck">Result: $0.00</div>
+            </div>
+
+            <!-- 9. Moving Cost -->
+            <div class="calculator-card" data-keywords="moving relocation house">
+                <h3>📦 Moving Cost Estimator</h3>
+                <div class="form-group">
+                    <label>Distance (Miles)</label>
+                    <input type="number" id="moveDist" placeholder="500">
+                </div>
+                 <div class="form-group">
+                    <label>Home Size</label>
+                    <select id="moveSize">
+                        <option value="1">Studio / 1 Bedroom</option>
+                        <option value="2">2-3 Bedroom</option>
+                        <option value="3">4+ Bedroom</option>
+                    </select>
+                </div>
+                <button class="calc-btn" onclick="calcMove()">Estimate Cost</button>
+                <div class="result-box" id="resMove">Result: $0.00</div>
+            </div>
+
+            <!-- 10. Electricity Bill -->
+            <div class="calculator-card" data-keywords="electric utility bill power energy">
+                <h3>⚡ Electricity Bill Calculator</h3>
+                <div class="form-group">
+                    <label>State</label>
+                    <select class="state-select" id="elecState"></select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Usage (kWh)</label>
+                    <input type="number" id="elecUse" placeholder="900">
+                </div>
+                <button class="calc-btn" onclick="calcElec()">Calc Bill</button>
+                <div class="result-box" id="resElec">Result: $0.00</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION C: STATE GUIDES -->
+    <section id="stateguides">
+        <h2>State-by-State Fee Guides</h2>
+        <div id="stateAccordion">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- SECTION D: BLOG -->
+    <section id="blog">
+        <h2>Helpful Guides & Articles</h2>
+        
+        <article class="blog-post">
+            <h3>Why Car Registration Fees Differ by State</h3>
+            <p>Every US state has its own formula for vehicle registration. Some states, like Montana, charge a flat low fee, making it popular for luxury car registrations. Others, like California or Colorado, base the fee on the car's taxable value and weight, leading to much higher annual costs for newer vehicles. Understanding your state's specific "ad valorem" tax rules can help you budget before buying a car.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>LLC Cost Comparison Across All States</h3>
+            <p>Starting a business? The cost varies tailored wildy. Kentucky charges very little to start, while Massachusetts charges $500. California has an infamous $800 annual franchise tax. This guide suggests looking at both the "filing fee" (one-time) and the "annual report fee" (recurring) when choosing where to form your LLC.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Divorce Filing Fee Breakdown (2025 Update)</h3>
+            <p>Divorce is emotional and expensive. Filing fees alone range from under $100 in states like Mississippi to over $400 in Florida or California. These fees are just to open the case; lawyer fees are separate. Low-income filers can often request a fee waiver from the court clerk.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Electricity Rate Differences Across States</h3>
+            <p>Hawaii has the highest electricity rates in the nation, often 3x the average. States with hydro power like Washington have the cheapest. When calculating your bill, remember that "delivery charges" are added on top of the "supply rate" per kWh.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Truckers Guide to IRP Registration</h3>
+            <p>The International Registration Plan (IRP) lets truckers register in one base state and drive through others. You pay a portion of fees to each state based on miles driven there. Fees are highest in heavy-traffic states. Keeping accurate mileage logs is critical to avoid audit fines.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Moving Cost by State Explained</h3>
+            <p>Moving interstate is charged by weight and distance. A move from NY to FL (approx 1000 miles) for a 2-bedroom home averages $3,000-$5,000. Renting a truck yourself saves money but requires you to pay for expensive fuel and insurance.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Rent Control Rules by State</h3>
+            <p>Most states do not have rent control. Oregon and California have statewide caps (often 5% + inflation). In other states like Texas or Florida, landlords can raise rent by any amount as long as they give proper notice (usually 30 days).</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Child Support Guidelines (State-wise Overview)</h3>
+            <p>States use either the "Income Shares Model" (both parents' income counted) or "Percentage of Income Model" (only non-custodial payor's income). Knowing which model your state uses is key to estimating payments accurately.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>Hidden Costs of Moving Across the US</h3>
+            <p>Don't forget: utility deposits, new driver's license fees, vehicle retitling fees, and restocking your pantry. These "hidden" costs can add $500+ to your moving budget unexpectedly.</p>
+        </article>
+
+        <article class="blog-post">
+            <h3>States With the Lowest Annual Car Fees</h3>
+            <p>Arizona and Michigan are known for high insurance and registration costs. Conversely, states like Florida and Wisconsin have relatively predictable and lower annual renewal fees. If you move, you must update your registration within 30-90 days.</p>
+        </article>
+    </section>
+
+</main>
+
+<footer>
+    <div class="links">
+        <a href="#calculators">Calculators</a> | 
+        <a href="#stateguides">State Guides</a> | 
+        <a href="#blog">Blog</a>
+    </div>
+    <p>&copy; 2025 CostCalcUSA. Matches US averages for estimation purposes only.</p>
+    <p><strong>Disclaimer:</strong> This website provides estimates for informational purposes only. We are not a government agency, law firm, or financial advisor. Actual fees may vary by county, city, or specific circumstances. Consult official local advice.</p>
+    <div style="margin-top: 1rem; font-size: 0.8rem; color: #888;">
+        Privacy Policy: We do not store any personal data entered in calculators. All processing happens in your browser.
+    </div>
+</footer>
+
+<script>
+// State Data (Simplified Averages/Estimates for Demo)
+const states = {
+    "AL": { name: "Alabama", llc: 200, car: 200, div: 220, prop: 0.0041, elec: 0.14, ins: 1400},
+    "AK": { name: "Alaska", llc: 250, car: 100, div: 250, prop: 0.0119, elec: 0.22, ins: 1000},
+    "AZ": { name: "Arizona", llc: 50, car: 280, div: 280, prop: 0.0066, elec: 0.13, ins: 1200},
+    "AR": { name: "Arkansas", llc: 45, car: 30, div: 165, prop: 0.0062, elec: 0.11, ins: 1500},
+    "CA": { name: "California", llc: 70, car: 300, div: 435, prop: 0.0076, elec: 0.26, ins: 1100},
+    "CO": { name: "Colorado", llc: 50, car: 400, div: 230, prop: 0.0051, elec: 0.14, ins: 2000},
+    "CT": { name: "Connecticut", llc: 120, car: 150, div: 360, prop: 0.0216, elec: 0.29, ins: 1400},
+    "DE": { name: "Delaware", llc: 90, car: 40, div: 150, prop: 0.0056, elec: 0.15, ins: 900},
+    "FL": { name: "Florida", llc: 125, car: 225, div: 409, prop: 0.0089, elec: 0.15, ins: 2500},
+    "GA": { name: "Georgia", llc: 100, car: 20, div: 215, prop: 0.0091, elec: 0.13, ins: 1200},
+    "HI": { name: "Hawaii", llc: 50, car: 300, div: 265, prop: 0.0028, elec: 0.40, ins: 1100},
+    "ID": { name: "Idaho", llc: 100, car: 60, div: 207, prop: 0.0063, elec: 0.10, ins: 800},
+    "IL": { name: "Illinois", llc: 150, car: 151, div: 334, prop: 0.0227, elec: 0.14, ins: 1300},
+    "IN": { name: "Indiana", llc: 100, car: 21, div: 177, prop: 0.0085, elec: 0.15, ins: 1000},
+    "IA": { name: "Iowa", llc: 50, car: 50, div: 185, prop: 0.0157, elec: 0.12, ins: 1100},
+    "KS": { name: "Kansas", llc: 160, car: 40, div: 195, prop: 0.0141, elec: 0.13, ins: 1800},
+    "KY": { name: "Kentucky", llc: 40, car: 21, div: 148, prop: 0.0086, elec: 0.11, ins: 1300},
+    "LA": { name: "Louisiana", llc: 100, car: 50, div: 300, prop: 0.0055, elec: 0.12, ins: 2000},
+    "ME": { name: "Maine", llc: 175, car: 35, div: 120, prop: 0.0136, elec: 0.23, ins: 900},
+    "MD": { name: "Maryland", llc: 100, car: 135, div: 165, prop: 0.0109, elec: 0.16, ins: 1000},
+    "MA": { name: "Massachusetts", llc: 500, car: 60, div: 215, prop: 0.0123, elec: 0.28, ins: 1400},
+    "MI": { name: "Michigan", llc: 50, car: 150, div: 175, prop: 0.0154, elec: 0.18, ins: 1600},
+    "MN": { name: "Minnesota", llc: 135, car: 50, div: 375, prop: 0.0112, elec: 0.15, ins: 1300},
+    "MS": { name: "Mississippi", llc: 50, car: 15, div: 148, prop: 0.0079, elec: 0.12, ins: 1500},
+    "MO": { name: "Missouri", llc: 50, car: 30, div: 180, prop: 0.0096, elec: 0.11, ins: 1400},
+    "MT": { name: "Montana", llc: 70, car: 217, div: 200, prop: 0.0084, elec: 0.12, ins: 1200},
+    "NE": { name: "Nebraska", llc: 100, car: 25, div: 158, prop: 0.0177, elec: 0.11, ins: 1600},
+    "NV": { name: "Nevada", llc: 75, car: 33, div: 299, prop: 0.0060, elec: 0.16, ins: 900},
+    "NH": { name: "New Hampshire", llc: 100, car: 50, div: 280, prop: 0.0218, elec: 0.22, ins: 800},
+    "NJ": { name: "New Jersey", llc: 125, car: 46, div: 300, prop: 0.0249, elec: 0.17, ins: 1100},
+    "NM": { name: "New Mexico", llc: 50, car: 40, div: 137, prop: 0.0080, elec: 0.14, ins: 1200},
+    "NY": { name: "New York", llc: 200, car: 100, div: 210, prop: 0.0172, elec: 0.22, ins: 1300},
+    "NC": { name: "North Carolina", llc: 125, car: 36, div: 225, prop: 0.0077, elec: 0.13, ins: 1100},
+    "ND": { name: "North Dakota", llc: 135, car: 80, div: 80, prop: 0.0099, elec: 0.12, ins: 1200},
+    "OH": { name: "Ohio", llc: 99, car: 34, div: 250, prop: 0.0157, elec: 0.15, ins: 1000},
+    "OK": { name: "Oklahoma", llc: 100, car: 96, div: 180, prop: 0.0090, elec: 0.13, ins: 1800},
+    "OR": { name: "Oregon", llc: 100, car: 126, div: 301, prop: 0.0097, elec: 0.13, ins: 900},
+    "PA": { name: "Pennsylvania", llc: 125, car: 38, div: 250, prop: 0.0158, elec: 0.17, ins: 1100},
+    "RI": { name: "Rhode Island", llc: 150, car: 45, div: 160, prop: 0.0163, elec: 0.24, ins: 1300},
+    "SC": { name: "South Carolina", llc: 110, car: 40, div: 150, prop: 0.0057, elec: 0.14, ins: 1200},
+    "SD": { name: "South Dakota", llc: 150, car: 75, div: 95, prop: 0.0131, elec: 0.12, ins: 1200},
+    "TN": { name: "Tennessee", llc: 300, car: 26, div: 200, prop: 0.0071, elec: 0.12, ins: 1200},
+    "TX": { name: "Texas", llc: 300, car: 51, div: 300, prop: 0.0180, elec: 0.14, ins: 1800},
+    "UT": { name: "Utah", llc: 70, car: 44, div: 325, prop: 0.0063, elec: 0.11, ins: 800},
+    "VT": { name: "Vermont", llc: 125, car: 76, div: 90, prop: 0.0190, elec: 0.20, ins: 900},
+    "VA": { name: "Virginia", llc: 100, car: 40, div: 86, prop: 0.0082, elec: 0.14, ins: 900},
+    "WA": { name: "Washington", llc: 200, car: 60, div: 314, prop: 0.0098, elec: 0.11, ins: 1000},
+    "WV": { name: "West Virginia", llc: 100, car: 30, div: 135, prop: 0.0059, elec: 0.14, ins: 1000},
+    "WI": { name: "Wisconsin", llc: 130, car: 85, div: 184, prop: 0.0185, elec: 0.16, ins: 900},
+    "WY": { name: "Wyoming", llc: 100, car: 30, div: 85, prop: 0.0061, elec: 0.12, ins: 1000}
+};
+
+const stateAcronyms = Object.keys(states).sort();
+
+// Initialize
+window.onload = function() {
+    populateDropdowns();
+    buildAccordion();
+};
+
+function populateDropdowns() {
+    const selects = document.querySelectorAll('.state-select');
+    selects.forEach(sel => {
+        stateAcronyms.forEach(key => {
+            let opt = document.createElement('option');
+            opt.value = key;
+            opt.text = states[key].name;
+            sel.appendChild(opt);
+        });
+    });
+}
+
+function buildAccordion() {
+    const container = document.getElementById('stateAccordion');
+    stateAcronyms.forEach(key => {
+        let st = states[key];
+        let item = document.createElement('div');
+        item.className = 'accordion-item';
+        item.innerHTML = `
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                ${st.name} Fees & Cost Guide <span class="arrow">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="state-stats">
+                    <div><strong>LLC Filing:</strong> $${st.llc}</div>
+                    <div><strong>Car Reg Est:</strong> ~$${st.car}/yr</div>
+                    <div><strong>Divorce Filing:</strong> ~$${st.div}</div>
+                    <div><strong>Prop Tax Rate:</strong> ${(st.prop*100).toFixed(2)}%</div>
+                    <div><strong>Elec Rate:</strong> $${st.elec}/kWh</div>
+                    <div><strong>Avg Home Ins:</strong> $${st.ins}/yr</div>
+                </div>
+                <p style="margin-top:10px; font-size:0.9rem;">
+                    <em>Note: Rules for ${st.name} vary by county. Moving here? Truck IRP fees depend on mileage within the state. Child support follows state-specific income models.</em>
+                </p>
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+function toggleAccordion(header) {
+    const content = header.nextElementSibling;
+    content.classList.toggle('active');
+}
+
+function filterContent() {
+    let input = document.getElementById('mainSearch').value.toLowerCase();
+    
+    // Filter Calculators
+    let cards = document.querySelectorAll('.calculator-card');
+    cards.forEach(card => {
+        let text = card.textContent.toLowerCase() + " " + card.getAttribute('data-keywords');
+        card.style.display = text.includes(input) ? "block" : "none";
+    });
+
+    // Filter States
+    let accItems = document.querySelectorAll('.accordion-item');
+    accItems.forEach(item => {
+        let text = item.textContent.toLowerCase();
+        item.style.display = text.includes(input) ? "block" : "none";
+    });
+}
+
+// FORMATTER
+const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+// CALCULATOR LOGIC
+// 1. Car
+function calcCar() {
+    let st = states[document.querySelector('#carReg .state-select')?.value || document.querySelectorAll('.state-select')[0].value];
+    let val = parseFloat(document.getElementById('carVal').value) || 25000;
+    let w = parseFloat(document.getElementById('carWeight').value) || 3500;
+    // Dummy logic: Base + (Value * 0.01 if expensive) + (Weight * 0.01)
+    let fee = st.car + (val > 30000 ? (val-30000)*0.005 : 0) + (w * 0.01); 
+    document.getElementById('resCar').innerText = "Est. Registration: " + fmt.format(fee);
+}
+// 2. LLC
+function calcLLC() {
+    let key = document.getElementById('llcState').value;
+    document.getElementById('resLLC').innerText = "State Filing Fee: " + fmt.format(states[key].llc);
+}
+// 3. Divorce
+function calcDivorce() {
+    let key = document.getElementById('divState').value;
+    document.getElementById('resDiv').innerText = "Avg Filing Fee: " + fmt.format(states[key].div);
+}
+// 4. Property Tax
+function calcProp() {
+    let key = document.getElementById('propState').value;
+    let val = parseFloat(document.getElementById('propVal').value) || 0;
+    let tax = val * states[key].prop;
+    document.getElementById('resProp').innerText = "Est. Annual Tax: " + fmt.format(tax);
+}
+// 5. Insurance
+function calcIns() {
+    let key = document.getElementById('insState').value;
+    let val = parseFloat(document.getElementById('insVal').value) || 300000;
+    // Logic: Base Ins * (Val / 300k factor)
+    let est = states[key].ins * (val / 300000);
+    document.getElementById('resIns').innerText = "Est. Annual Premium: " + fmt.format(est);
+}
+// 6. Rent
+function calcRent() {
+    let key = document.getElementById('rentState').value;
+    let current = parseFloat(document.getElementById('rentCur').value) || 0;
+    // Simple logic
+    let msg = "No statewide cap (Landlord discretion)";
+    if(key === 'CA' || key === 'OR') msg = "Capped at ~5-10% + CPI (Check local city)";
+    document.getElementById('resRent').innerText = msg;
+}
+// 7. Child Support
+function calcChild() {
+    let inc = parseFloat(document.getElementById('childInc').value) || 0;
+    let kids = parseInt(document.getElementById('childNum').value) || 1;
+    // Rough estimate: 20% for 1, 25% for 2, 30% for 3+
+    let pct = (kids === 1) ? 0.20 : (kids === 2 ? 0.25 : 0.30);
+    let est = inc * pct;
+    document.getElementById('resChild').innerText = "Est. Monthly Support: " + fmt.format(est);
+}
+// 8. Truck
+function calcTruck() {
+    let w = parseFloat(document.getElementById('truckW').value) || 0;
+    // Logic: Weight * 0.02
+    let fee = w * 0.02;
+    document.getElementById('resTruck').innerText = "Est. Base Apportioned Fee: " + fmt.format(fee);
+}
+// 9. Moving
+function calcMove() {
+    let dist = parseFloat(document.getElementById('moveDist').value) || 0;
+    let size = parseInt(document.getElementById('moveSize').value) || 1;
+    // Logic: Dist * 2 + Base(1000/2000/4000)
+    let base = size === 1 ? 1000 : (size === 2 ? 2500 : 4500);
+    let cost = base + (dist * 1.5);
+    document.getElementById('resMove').innerText = "Est. Move Cost: " + fmt.format(cost);
+}
+// 10. Elec
+function calcElec() {
+    let key = document.getElementById('elecState').value;
+    let use = parseFloat(document.getElementById('elecUse').value) || 0;
+    let bill = use * states[key].elec;
+    document.getElementById('resElec').innerText = "Est. Monthly Bill: " + fmt.format(bill);
+}
+</script>
+
+</body>
+</html>
